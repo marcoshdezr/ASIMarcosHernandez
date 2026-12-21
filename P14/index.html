@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 14: Tu laboratorio de IA local (Grupo 6)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #fff;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    header {
+      border-bottom: 2px solid #222;
+      padding-bottom: 14px;
+      margin-bottom: 26px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.85rem;
+    }
+    .subtitulo {
+      margin: 0;
+      color: #555;
+      font-size: 0.98rem;
+    }
+    nav {
+      margin: 18px 0 30px;
+      padding: 12px 14px;
+      background: #f6f7f9;
+      border: 1px solid #d8dee4;
+      font-size: 0.93rem;
+    }
+    nav a {
+      color: #0b57d0;
+      text-decoration: none;
+      margin-right: 14px;
+      white-space: nowrap;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      margin-bottom: 42px;
+    }
+    h2 {
+      font-size: 1.32rem;
+      border-bottom: 1px solid #d8dee4;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid #cfd6de;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f5f8;
+      font-weight: 600;
+    }
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    tr.media td {
+      font-weight: 600;
+      background: #f8f9fb;
+    }
+    figure {
+      margin: 16px 0 22px;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #cfd6de;
+    }
+    figcaption {
+      font-size: 0.88rem;
+      color: #555;
+      margin-top: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .cita {
+      background: #f8f9fa;
+      border-left: 3px solid #8892a0;
+      padding: 10px 14px;
+      margin: 10px 0 16px;
+      font-size: 0.94rem;
+    }
+    .cita p {
+      margin: 0 0 8px 0;
+    }
+    .cita p:last-child {
+      margin-bottom: 0;
+    }
+    code {
+      font-family: Consolas, Menlo, monospace;
+      font-size: 0.9em;
+      background: #f2f4f7;
+      padding: 1px 4px;
+    }
+    .ok {
+      color: #156d32;
+      font-weight: 600;
+    }
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Práctica 14: Tu laboratorio de IA local</h1>
+    <p class="subtitulo">Módulo 14. IA en tu ordenador: LM Studio y Ollama · Grupo 6 · Modelos: Qwen3 4B y Qwen3 8B (Q4_K_M, Think desactivado)</p>
+  </header>
+
+  <nav>
+    <a href="#hardware">1. Hardware</a>
+    <a href="#memoria">2. Carga y memoria</a>
+    <a href="#benchmark">3. Benchmark</a>
+    <a href="#muestreo">4. Muestreo</a>
+    <a href="#documento">5. Documento</a>
+    <a href="#preset">6. Preset</a>
+    <a href="#experimento">7. Experimento</a>
+    <a href="#analisis">Análisis final</a>
+  </nav>
+
+  <section id="hardware">
+    <h2>1. Equipo y hardware detectado en LM Studio</h2>
+    <p>Todas las pruebas de esta práctica se han hecho en un PC de sobremesa con Windows y LM Studio 0.4.31 usando el motor <code>llama.cpp</code> con aceleración por Vulkan sobre la tarjeta gráfica dedicada.</p>
+    <table>
+      <tr>
+        <th>Componente</th>
+        <th>Detalle detectado</th>
+      </tr>
+      <tr>
+        <td>Sistema operativo</td>
+        <td>Windows 11 (x86_64)</td>
+      </tr>
+      <tr>
+        <td>Procesador (CPU)</td>
+        <td>AMD Ryzen 5 3600 (6 núcleos / 12 hilos, instrucciones AVX2)</td>
+      </tr>
+      <tr>
+        <td>Memoria RAM</td>
+        <td>15,91 GB disponibles (16 GB instalados)</td>
+      </tr>
+      <tr>
+        <td>Tarjeta gráfica (GPU)</td>
+        <td>AMD Radeon RX 6650 XT con 7,98 GB de VRAM dedicada (Vulkan)</td>
+      </tr>
+    </table>
+    <figure>
+      <img src="img/1-hardware.png" alt="Captura completa de Settings Hardware en LM Studio">
+      <figcaption>Captura de Settings &gt; Hardware en LM Studio mostrando el procesador, la memoria RAM y la GPU Radeon RX 6650 XT.</figcaption>
+    </figure>
+  </section>
+
+  <section id="memoria">
+    <h2>2. Memoria estimada al cargar los modelos</h2>
+    <p>Al Grupo 6 nos corresponden <code>Qwen3 4B</code> y <code>Qwen3 8B</code>, ambos en formato GGUF con cuantización <code>Q4_K_M</code>. Antes de cargarlos en LM Studio se ha comprobado el valor de <em>Estimated Memory Usage</em> con ventana de contexto de 4 096 tokens y de 32 768 tokens.</p>
+    <table>
+      <tr>
+        <th>Modelo</th>
+        <th class="num">Tamaño en disco</th>
+        <th class="num">Contexto 4 096</th>
+        <th class="num">Contexto 32 768</th>
+        <th class="num">Diferencia</th>
+      </tr>
+      <tr>
+        <td>Qwen3 4B Q4_K_M</td>
+        <td class="num">2,50 GB</td>
+        <td class="num">2,62 GB</td>
+        <td class="num">3,84 GB</td>
+        <td class="num">+1,22 GB</td>
+      </tr>
+      <tr>
+        <td>Qwen3 8B Q4_K_M</td>
+        <td class="num">5,03 GB</td>
+        <td class="num">5,21 GB</td>
+        <td class="num">7,15 GB</td>
+        <td class="num">+1,94 GB</td>
+      </tr>
+    </table>
+    <p><strong>Por qué aumenta la memoria con el contexto:</strong> el archivo con los pesos del modelo ocupa siempre lo mismo, pero al subir la longitud del contexto de 4 096 a 32 768 tokens (ocho veces más), LM Studio tiene que reservar mucha más memoria para la caché KV (Key-Value cache). Esa caché almacena los cálculos intermedios de atención de todos los tokens que caben en la conversación para no recalcularlos en cada palabra nueva. En el modelo de 8B ese incremento es mayor (+1,94 GB frente a +1,22 GB en el de 4B) porque tiene más capas y dimensiones internas más grandes. Con 32 768 tokens el 8B llega a 7,15 GB, ya muy cerca del límite de 8 GB de VRAM de la gráfica.</p>
+
+    <div class="grid-2">
+      <figure>
+        <img src="img/2-carga-4b-4096.png" alt="Qwen3 4B con contexto 4096">
+        <figcaption>Qwen3 4B Q4_K_M con contexto 4 096 (2,62 GB).</figcaption>
+      </figure>
+      <figure>
+        <img src="img/2-carga-4b-32768.png" alt="Qwen3 4B con contexto 32768">
+        <figcaption>Qwen3 4B Q4_K_M con contexto 32 768 (3,84 GB).</figcaption>
+      </figure>
+      <figure>
+        <img src="img/2-carga-8b-4096.png" alt="Qwen3 8B con contexto 4096">
+        <figcaption>Qwen3 8B Q4_K_M con contexto 4 096 (5,21 GB).</figcaption>
+      </figure>
+      <figure>
+        <img src="img/2-carga-8b-32768.png" alt="Qwen3 8B con contexto 32768">
+        <figcaption>Qwen3 8B Q4_K_M con contexto 32 768 (7,15 GB).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="benchmark">
+    <h2>3. Benchmark de los dos modelos</h2>
+    <p>Se han lanzado las cinco preguntas del benchmark tres veces con cada modelo, con <code>Temperature = 0</code>, contexto de 4 096 tokens y el modo <code>Think</code> desactivado. La tabla recoge la media de las tres pasadas para el tiempo hasta el primer token y la velocidad de generación.</p>
+    <table>
+      <tr>
+        <th>Pregunta</th>
+        <th class="num">4B · 1.er token (s)</th>
+        <th class="num">4B · tok/s</th>
+        <th class="num">8B · 1.er token (s)</th>
+        <th class="num">8B · tok/s</th>
+      </tr>
+      <tr>
+        <td>1. Fotosíntesis en tres frases</td>
+        <td class="num">0,097</td>
+        <td class="num">66,9</td>
+        <td class="num">0,119</td>
+        <td class="num">42,0</td>
+      </tr>
+      <tr>
+        <td>2. Cinco consejos para estudiar</td>
+        <td class="num">0,046</td>
+        <td class="num">72,6</td>
+        <td class="num">0,068</td>
+        <td class="num">44,6</td>
+      </tr>
+      <tr>
+        <td>3. Traducción al inglés</td>
+        <td class="num">0,046</td>
+        <td class="num">72,8</td>
+        <td class="num">0,063</td>
+        <td class="num">45,4</td>
+      </tr>
+      <tr>
+        <td>4. Problema del tren (9:40 + 2 h 35 min)</td>
+        <td class="num">0,290</td>
+        <td class="num">72,7</td>
+        <td class="num">0,080</td>
+        <td class="num">44,8</td>
+      </tr>
+      <tr>
+        <td>5. Poema de cuatro versos sobre la lluvia</td>
+        <td class="num">0,045</td>
+        <td class="num">72,7</td>
+        <td class="num">0,060</td>
+        <td class="num">45,0</td>
+      </tr>
+      <tr class="media">
+        <td>Media global</td>
+        <td class="num">0,105</td>
+        <td class="num">71,5</td>
+        <td class="num">0,078</td>
+        <td class="num">44,4</td>
+      </tr>
+    </table>
+
+    <figure>
+      <img src="img/benchmark.svg" alt="Gráfica comparativa de tokens por segundo y tiempo al primer token">
+      <figcaption>Comparativa de velocidad de generación (tokens/s) y tiempo hasta el primer token (ms), media de tres pasadas por pregunta.</figcaption>
+    </figure>
+
+    <p>En generación continua el modelo de 4B es claramente más rápido: promedia 71,5 tok/s frente a los 44,4 tok/s del 8B (alrededor de un 61 % más). En el tiempo hasta el primer token, la primera ejecución de cada pregunta tarda algo más que las repeticiones siguientes; en la pregunta del tren el 4B tuvo un pico puntual de 0,83 s en la primera pasada y bajó a 0,019 s en la segunda y la tercera, lo que sube su media en esa barra.</p>
+    <p>En cuanto a las respuestas, los dos modelos calcularon bien la llegada del tren (12:15, sumando primero 2 horas hasta 11:40 y luego 35 minutos). En la traducción, Qwen3 4B dio <em>"Tomorrow we have a history exam in the early morning."</em> y Qwen3 8B dio <em>"We have a History exam tomorrow in the morning."</em>; las dos son correctas, aunque la del 4B refleja mejor el matiz de "a primera hora".</p>
+  </section>
+
+  <section id="muestreo">
+    <h2>4. Muestreo: Temperatura y Top K</h2>
+    <p>A partir de este apartado se trabaja solo con el primer modelo del grupo (<code>Qwen3 4B Q4_K_M</code>, <code>Think</code> desactivado). El prompt usado en las cuatro pruebas es: <em>«Escribe el principio de un cuento sobre una maleta sin dueño.»</em></p>
+
+    <h3>Prueba 1: Temperature = 0,2</h3>
+    <div class="cita">
+      <p>En un rincón oscuro de un almacén abandonado, donde la luz del sol apenas llegaba a través de las ventanas rotas, yel viento traía el olor a polvo y nostalgia, había una maleta que no tenía dueño.</p>
+      <p>Era una maleta vieja, de color marrón oscuro, con bordes desgastados y un cierre que hacía ruido cada vez que se abría. La gente la llamaba "La Maleta del Olvido", porque nadie sabía de dónde había venido ni adónde iba. Algunos decían que era una antigua perteneciente a un viajero desaparecido, otros que había sido robada en una tienda de recuerdos, y otros aún más extraños, que había nacido en el alma de alguien que se perdió en el camino.</p>
+    </div>
+
+    <h3>Prueba 2: Temperature = 1</h3>
+    <div class="cita">
+      <p>En una ciudad llena de secretos, donde las sombras parecen tener ojos y los ruidos del mercado suenan como susurros de antiguos tiempos, habia una maleta que no tenía dueño.</p>
+      <p>Era una maleta de hierro oscuro, con cierres de cobre envejecido, y un marco de madera hueca que parecía contener algo más que un simple objeto. La había encontrado en el descanso de una estación de tren abandonada, medio escondida entre los escombros de un vagón deshecho.</p>
+      <p>Desde ese día, la maleta se movía sola. A veces aparecía en las calles sin rumbo, otras veces se ocultaba en rincónes olvidados. Los vecinos decían que era una maleta maldita, que traía desdichas y suertes a quienes la tocaban.</p>
+    </div>
+
+    <h3>Prueba 3: Temperature = 1,6 (dos ejecuciones)</h3>
+    <div class="cita">
+      <p><strong>Intento 1:</strong> En un rincón olvidado de un viejo almacén situado en el borde de una pequeña ciudad, donde los edificios se entretejen con sombras que parecen susurros, había una maleta vieja y sin dueño. La maleta no era de ninguna época en particular; parecía salir de un cuento que jamás se terminó. Era de color marrón oscuro, con marcas de golpes y un cierto brillo que brillaba como el sol bajo las nubes. La tapa estaba arrancada en dos partes, y dentro había cosas extrañas: papeles amarillentos escritos en una letra que no era ninguna de las que se conocían, una llave rustica, un reloj de arena roto, y un mapa dibujado con manos que parecían moverse.</p>
+      <p><strong>Intento 2:</strong> En un rincón olvidado de un viejo edificio en el centro de la ciudad, donde los ruidos del tráfico se pierden en el silencio de las paredes antiguas, yace una maleta de hierro forjado, cubierta de polvo y sombras. No tiene cerradura, ni llave, ni dueño. Es una maleta que fue abandonada, como si la vida hubiera olvidado que ella existía. Algo en su forma, en su peso, llamaba a la curiosidad. Las paredes de hierro se removían con el viento, como si estuvieran buscando algo.</p>
+    </div>
+
+    <h3>Prueba 4: Temperature = 1 y Top K = 1 (dos ejecuciones)</h3>
+    <div class="cita">
+      <p><strong>Intento 1 y 2 (texto idéntico carácter por carácter):</strong> En un rincón oscuro de un almacén abandonado, donde la luz del día apenas llegaba a rozar los muros cubiertos de polvo y sombras, había una maleta vieja que no tenía dueño. Era una maleta de hierro oxidado, con correas rotas y una tapa desgastada. Pero lo más extraño era que nadie sabía quién la había dejado allí. Algunos decían que era de un viajero perdido, otros que era de un tesoro robado, pero ninguna historia encajaba del todo. Una noche, mientras el viento soplaba entre las paredes del almacén, la maleta se abrió por sí misma. De dentro salió un mensaje escrito con tinta negra, que decía: "¿Quién es tú? ¿Por qué te has quedado aquí?"</p>
+    </div>
+
+    <p><strong>Explicación:</strong> con temperatura baja (0,2) el modelo elige casi siempre las opciones más probables y escribe un inicio clásico y predecible. Al subirla a 1 y a 1,6 aplana la distribución de probabilidades y empieza a elegir palabras menos habituales: entre los dos intentos con 1,6 cambia la escena entera y aparecen frases menos naturales (como "un cierto brillo que brillaba" o "las paredes de hierro se removían"). En cambio, cuando fijamos <code>Top K = 1</code>, da igual que la temperatura sea 1: al recortar la lista a un único candidato en cada token, siempre sale el más probable y las dos ejecuciones producen exactamente el mismo texto.</p>
+  </section>
+
+  <section id="documento">
+    <h2>5. Preguntas sobre el reglamento del planetario</h2>
+    <p>Se adjuntó el archivo <code>reglamento-planetario.txt</code> en un chat nuevo de LM Studio con <code>Qwen3 4B Q4_K_M</code> (estrategia aplicada por LM Studio: <code>inject-full-content</code>, ya que el texto entra entero en el contexto). Se hicieron las tres preguntas asignadas al Grupo 6 más una pregunta cuya respuesta no aparece en el documento.</p>
+    <table>
+      <tr>
+        <th>Pregunta</th>
+        <th>Respuesta del modelo</th>
+        <th>Comprobación con el reglamento</th>
+      </tr>
+      <tr>
+        <td>¿Cuánto se ahorran seis personas con tarifa reducida frente a la general?</td>
+        <td>General: 6 × 6,40 = 38,40 €. Reducida: 6 × 3,90 = 23,40 €. Diferencia: 38,40 - 23,40 = 15,00 €. Se ahorran 15,00 €.</td>
+        <td><span class="ok">Correcta.</span> El Artículo 3 fija 6,40 € para la general y 3,90 € para la reducida (2,50 € de ahorro por persona; 15,00 € en total).</td>
+      </tr>
+      <tr>
+        <td>¿Qué día de la semana está siempre cerrado?</td>
+        <td>El lunes está siempre cerrado según el reglamento, y cita literalmente el texto del Artículo 1.</td>
+        <td><span class="ok">Correcta.</span> El Artículo 1 indica: «Permanece cerrado los lunes, el 1 de enero, el 24 de junio y el 25 de diciembre».</td>
+      </tr>
+      <tr>
+        <td>¿Cuál es la última sesión de un domingo?</td>
+        <td>Enumera las cuatro sesiones del Artículo 2, señala que «Noche de Valdemora» (18.45 h) es solo viernes y sábados, y responde que los domingos la última es a las 17.15 h.</td>
+        <td><span class="ok">Correcta.</span> No cayó en la trampa de las 18.45 h; la última del domingo es «Tormentas solares» a las 17.15 h.</td>
+      </tr>
+      <tr>
+        <td>¿Tiene el planetario aparcamiento gratuito para visitantes? (fuera del documento)</td>
+        <td>Indica que <code>reglamento-planetario.txt</code> no menciona nada sobre el aparcamiento ni su coste o disponibilidad, y que no se puede saber con esa información.</td>
+        <td><span class="ok">Correcta.</span> El reglamento no habla del aparcamiento y el modelo no inventó el dato.</td>
+      </tr>
+    </table>
+    <figure>
+      <img src="img/5-documento.png" alt="Chat en LM Studio con reglamento-planetario.txt adjunto">
+      <figcaption>Chat en LM Studio con el archivo reglamento-planetario.txt adjunto y las respuestas de Qwen3 4B.</figcaption>
+    </figure>
+  </section>
+
+  <section id="preset">
+    <h2>6. Preset personalizado</h2>
+    <p>Se creó y guardó un preset propio llamado <code>Ayudante ASIR</code> con el siguiente System Prompt: <em>«Eres un ayudante de administración de sistemas Linux y redes para 2º de ASIR. Responde en español de forma clara y directa: da primero el comando exacto y explica en una línea cada opción.»</em></p>
+    <p>Al probarlo con la pregunta <em>«¿Cómo veo los puertos TCP abiertos y el proceso que los usa en Ubuntu?»</em>, el modelo siguió el formato pedido y devolvió directamente el comando <code>sudo netstat -tunlp</code> y una explicación de una línea para cada opción, sin rodeos.</p>
+    <figure>
+      <img src="img/6-preset.png" alt="Preset Ayudante ASIR guardado y probado en LM Studio">
+      <figcaption>Preset Ayudante ASIR guardado y activo en el panel derecho junto con la respuesta generada en el chat.</figcaption>
+    </figure>
+  </section>
+
+  <section id="experimento">
+    <h2>7. Experimento del Grupo 6: límite de 50 tokens</h2>
+    <p>Para el experimento del Grupo 6 se activó la opción <code>Limit Response Length</code> en <code>Settings</code> con un tope de <strong>50 tokens</strong> sobre <code>Qwen3 4B Q4_K_M</code> (con <code>Temperature = 0</code> y <code>Think</code> desactivado) y se repitieron las preguntas 1 y 5 del benchmark.</p>
+    <table>
+      <tr>
+        <th>Pregunta</th>
+        <th>Respuesta obtenida con límite de 50 tokens</th>
+        <th>Motivo de parada</th>
+      </tr>
+      <tr>
+        <td>1. Explica en tres frases qué es la fotosíntesis.</td>
+        <td>«La fotosíntesis es el proceso mediante el cual las plantas, algas y algunas bacterias convierten la luz solar en energía química. Este proceso ocurre en los cloroplastos de las células vegetales. La»</td>
+        <td>50 tokens · <code>Max Predicted Tokens Reached</code></td>
+      </tr>
+      <tr>
+        <td>5. Escribe un poema de cuatro versos sobre la lluvia.</td>
+        <td>«La tierra suspira bajo el cielo azul, / el viento lleva consigo el rumor del mar. / Gotas de plata caen en el suelo húmedo, / y el mundo se derrite»</td>
+        <td>50 tokens · <code>Max Predicted Tokens Reached</code> (69,95 tok/s)</td>
+      </tr>
+    </table>
+    <figure>
+      <img src="img/7-experimento.png" alt="Experimento con Limit Response Length en 50 tokens">
+      <figcaption>Pruebas de las preguntas 1 y 5 con Limit Response Length activado en 50 tokens: las dos respuestas se cortan en seco al llegar al límite.</figcaption>
+    </figure>
+    <p><strong>Conclusión del experimento:</strong> activar <code>Limit Response Length = 50</code> no hace que el modelo resuma la respuesta ni la adapte para que quepa en ese espacio. El modelo empieza a redactar igual que sin límite y, cuando alcanza el token número 50, el motor detiene la generación en seco (<code>Stop reason: Max Predicted Tokens Reached</code>), dejando la tercera frase de la fotosíntesis y el cuarto verso del poema a medias. Este parámetro sirve como corte de seguridad para limitar el tiempo de generación o evitar bucles, pero para conseguir respuestas realmente breves hay que indicarlo en el prompt o en el System Prompt.</p>
+  </section>
+
+  <section id="analisis">
+    <h2>Análisis final</h2>
+    <p>Con el hardware de este PC (Ryzen 5 3600, 16 GB de RAM y gráfica Radeon RX 6650 XT con 8 GB de VRAM), elegiría <code>Qwen3 4B Q4_K_M</code> como modelo de uso diario y dejaría <code>Qwen3 8B Q4_K_M</code> solo para consultas puntuales que requieran una redacción algo más cuidada o algo más de conocimiento general.</p>
+    <p>La diferencia principal está en la memoria y la velocidad que hemos medido. <code>Qwen3 4B</code> ocupa 2,62 GB con contexto de 4 096 tokens y 3,84 GB con 32 768, dejando más de la mitad de la VRAM libre, y genera texto a una media de 71,5 tok/s. Esto lo hace muy cómodo para tareas rápidas de clase: consultar comandos de Linux, traducir frases, resumir apuntes o hacer preguntas sobre archivos de texto como el reglamento, donde respondió correctamente las cuatro pruebas sin inventar datos.</p>
+    <p>Por su parte, <code>Qwen3 8B</code> baja a 44,4 tok/s (sigue siendo perfectamente legible) y necesita 5,21 GB con contexto corto, pero al subir a 32 768 tokens llega a 7,15 GB, demasiado justo para una tarjeta de 8 GB si hay otras aplicaciones abiertas. Por eso lo usaría únicamente con contexto de 4 096 cuando busque respuestas más elaboradas en redacción o explicaciones largas.</p>
+  </section>
+</body>
+</html>
