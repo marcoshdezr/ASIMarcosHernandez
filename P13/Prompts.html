@@ -34,26 +34,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
 
-    <!-- Aviso superior descartable para validación en clase -->
-    <div id="validation-banner" class="no-print bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 px-4 py-3 text-sm">
-        <div class="max-w-6xl mx-auto flex items-start sm:items-center justify-between gap-4">
-            <div class="flex items-start sm:items-center gap-2.5">
-                <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <p>
-                    <strong class="font-semibold">Aviso antes de entregar:</strong>
-                    Revisad que coincida con vuestros chats reales y meted capturas o enlaces si el profesor los pide.
-                </p>
-            </div>
-            <button onclick="dismissBanner()" aria-label="Cerrar aviso" class="p-1.5 rounded-lg hover:bg-amber-200/60 dark:hover:bg-amber-900/60 transition-colors shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
-        </div>
-    </div>
-
     <!-- Navegación fija superior -->
     <header class="no-print sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -678,13 +658,7 @@ Restricciones: máximo 350 palabras, tono jurídico firme pero respetuoso, listo
             } catch (e) {}
         }
 
-        // 2. Descartar aviso superior
-        function dismissBanner() {
-            const banner = document.getElementById('validation-banner');
-            if (banner) banner.style.display = 'none';
-        }
-
-        // 3. Cambio de pestañas en Sección 1
+        // 2. Cambio de pestañas en Sección 1
         function switchTab(tabId) {
             const panels = document.querySelectorAll('.tab-panel');
             const buttons = document.querySelectorAll('.tab-btn');
@@ -705,7 +679,7 @@ Restricciones: máximo 350 palabras, tono jurídico firme pero respetuoso, listo
             }
         }
 
-        // 4. Copiar texto al portapapeles (compatible con iframes)
+        // 3. Copiar texto al portapapeles (compatible con iframes)
         let toastTimeout;
         function copyText(elementId) {
             const el = document.getElementById(elementId);
@@ -739,7 +713,7 @@ Restricciones: máximo 350 palabras, tono jurídico firme pero respetuoso, listo
             }, 2500);
         }
 
-        // 5. Contador dinámico de palabras de la conclusión
+        // 4. Contador dinámico de palabras de la conclusión
         function updateWordCount() {
             const el = document.getElementById('conclusion-text');
             const counter = document.getElementById('word-counter');
